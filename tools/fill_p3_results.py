@@ -173,7 +173,7 @@ def fill(n, img, replace_line, github_line):
         best = "GBT" if (gb or 0) > (rf or 0) else "RF"
         base = get("classification", "rf", "all", "baseline_majority_accuracy")
         head = (f"{best} je bolji na ostatku (RF {pct(rf)}, GBT {pct(gb)})" if gb is not None else
-                f"RF pogađa tip broda u {pct(rf)} slučajeva na ostatku (najčešća klasa: {pct(base)})")
+                f"RF prepoznaje tip broda u {pct(rf)} slučajeva na ostatku (najčešća klasa: {pct(base)})")
         replace_line(img, (230, 578, 1700, 626),
                      f"{head}; lokacija nosi {num(100 * loc, 0)} % važnosti, kinematika ostatak", size=24)
     elif n == 14:

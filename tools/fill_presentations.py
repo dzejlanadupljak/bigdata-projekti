@@ -138,24 +138,26 @@ def p2(n, img):
             vals[(4, c)] = num(v, 0) + " /s" if v else "–"
         S.fill_cells(img, ys, xs, vals, size=30)
         S.erase(img, (126, 560, 1300, 608))
-        S.text(img, (128, 590), "Kašnjenje = prijem rezultata – slanje poslednjeg sloga u prozoru · sliding "
-               "60 s / 20 s · 90 s slanja po eksperimentu · „–“ = nije mereno", size=22, fill=S.MUTED)
-        if os.path.exists(R("p2_performance.png")):
-            S.paste_card(img, R("p2_performance.png"), (128, 625, 1792, 965))
+        S.text(img, (128, 590), "Kašnjenje = prijem rezultata – slanje poslednjeg sloga u prozoru · sliding 60 s / 20 s"
+               " · 90 s slanja · propusnost = slogovi do poslednjeg zatvorenog prozora / 90 s · „–“ = nije mereno",
+               size=21, fill=S.MUTED)
+        cats = [("rate5000", "5 000 poruka/s"), ("rate_max", "bez ograničenja")]
+        ser = {}
+        for eng, name in (("spark", "Spark"), ("flink", "Flink (PyFlink)")):
+            for q, qn in ((0, "p50"), (1, "p95")):
+                ser[f"{name} {qn}"] = [lat.get((eng, c), (0, 0))[q] for c, _ in cats]
+        S.bar_chart(f"{TMP}/p2_latency.png", [c[1] for c in cats], ser, ylabel="kašnjenje [s]",
+                    size=(16.6, 3.6), value_fmt=lambda v: num(v) + " s")
+        S.paste_png(img, f"{TMP}/p2_latency.png", (118, 615))
     elif n == 14:    # zakljucak iz merenja
         lat, thr = p2_stats()
         sp, fl = lat.get(("spark", "rate5000")), lat.get(("flink", "rate5000"))
-        parts = []
-        if sp and fl:
-            w, (a, b) = ("Flink", (fl, sp)) if fl[0] <= sp[0] else ("Spark", (sp, fl))
-            parts.append(f"Pri 5 000 poruka/s {w} ima manje kašnjenje (p50 {num(a[0])} s prema {num(b[0])} s)")
-        if thr.get("spark") and thr.get("flink"):
-            w = "Flink" if thr["flink"] >= thr["spark"] else "Spark"
-            parts.append(f"veću propusnost ima {w} ({num(thr['flink'], 0)} prema {num(thr['spark'], 0)} "
-                         f"slogova/s, Flink : Spark)")
-        if not parts:
+        if not (sp and fl and thr.get("spark") and thr.get("flink")):
             return False
-        replace_line(img, (180, 626, 1740, 674), "; ".join(parts), size=26, axis="below")
+        replace_line(img, (180, 626, 1740, 674),
+                     f"Propusnost: Spark {num(thr['spark'], 0)} slogova/s, PyFlink (Python UDF) {num(thr['flink'], 0)}; "
+                     f"p50 kašnjenje pri 5 000 poruka/s: Spark {num(sp[0])} s, Flink {num(fl[0])} s",
+                     size=26, axis="below")
     elif n == 15:
         github_line(img, (994, 638, 1800, 672))
     else:
@@ -173,17 +175,24 @@ def p2_stats():
             for lab, g in d.groupby("label"):
                 s = g.latency_ms / 1000
                 lat[(eng, str(lab))] = (s.quantile(.5), s.quantile(.95))
-    if os.path.exists(R("p2_spark_metrics.csv")):
-        s = pd.read_csv(R("p2_spark_metrics.csv"))
-        s = s[s.label == "rate_max"].groupby("batch_id").processed_rows_per_sec.min()
-        if len(s):
-            thr["spark"] = s.mean()
-    if os.path.exists(R("p2_flink_metrics.csv")):
-        f = pd.read_csv(R("p2_flink_metrics.csv"))
-        f = f[(f.label == "rate_max") & f.vertex.str.contains("Source", case=False) & (f.records_out_per_sec > 0)]
-        if len(f):
-            thr["flink"] = f.records_out_per_sec.mean()
+            # efektivna propusnost pri rate_max: koliko je ulaznih slogova pokriveno zatvorenim prozorima
+            # (event time napreduje sa simulacijom) / trajanje slanja. Isto merilo za oba engine-a;
+            # REST metrika Flink-a meri izlaz ulancanog operatora (posle filtera), pa nije uporediva.
+            m = d[d.label == "rate_max"]
+            if len(m):
+                end = pd.to_datetime(m.window_end).max()
+                sim_s = (end - pd.Timestamp("2026-12-01T08:00:00")).total_seconds()
+                thr[eng] = sumo_rows_before(sim_s) / float(os.environ.get("P2_DURATION", 90))
     return lat, thr
+
+
+def sumo_rows_before(sim_s):
+    path = os.path.join(TMP, "p2_rows_per_second.json")
+    if not os.path.exists(path):
+        t = pd.read_csv(os.path.join(ROOT, "data", "sumo", "graz_mobility.csv"), usecols=["timestep"]).timestep
+        json.dump(t.astype(int).value_counts().sort_index().cumsum().to_dict(), open(path, "w"))
+    cum = {int(k): v for k, v in json.load(open(path)).items()}
+    return max([v for k, v in cum.items() if k < sim_s] or [0])
 
 
 def p3(n, img):

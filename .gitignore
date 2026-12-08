@@ -19,3 +19,7 @@ checkpoints/
 !results/p3/
 results/p3/predictions_*
 prezentacije/originali/
+!results/p2_latency_summary.csv
+!results/p2_performance.png
+!results/p2_map.png
+!results/p2_map.html
