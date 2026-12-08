@@ -46,7 +46,7 @@ def replace_line(img, box, s, size=27, fill=S.WHITE, axis="below", kind="sans", 
 def github_line(img, box, size=27):
     if GITHUB:
         S.erase(img, box, axis="v")
-        S.text(img, (box[0] + 2, (box[1] + box[3]) // 2 + int(size * 0.36)), GITHUB, size=size, fill=S.WHITE)
+        S.text(img, (box[0] + 6, (box[1] + box[3]) // 2 + int(size * 0.36)), GITHUB, size=size, fill=S.WHITE)
 
 
 # ------------------------------------------------------------------ P1
@@ -93,7 +93,7 @@ def p1(n, img):
                      f"Na 1,2 GB klaster sa 2 workera je {num(min(sp))}–{num(max(sp))}× brži od Python verzije; "
                      f"local[*] sa 12 jezgara i do {num(sl)}×", size=26, axis="below")
     elif n == 15:
-        github_line(img, (994, 1720, 1800, 1755))
+        github_line(img, (994, 638, 1800, 672))
     else:
         return False
     return True
@@ -157,7 +157,7 @@ def p2(n, img):
             return False
         replace_line(img, (180, 626, 1740, 674), "; ".join(parts), size=26, axis="below")
     elif n == 15:
-        github_line(img, (994, 1720, 1800, 1755))
+        github_line(img, (994, 638, 1800, 672))
     else:
         return False
     return True
