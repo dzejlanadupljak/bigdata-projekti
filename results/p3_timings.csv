@@ -1,0 +1,16 @@
+app,label,cmd,master,parallelism,seconds,args,ts
+spark,cluster-2w,train-classification-rf,spark://spark-master:7077,4,179.22,sample=0.3,2026-12-08 17:24:41
+spark,cluster-2w,train-classification-gbt,spark://spark-master:7077,4,2392.17,sample=0.3,2026-12-08 18:05:08
+spark,cluster-2w,train-regression-rf,spark://spark-master:7077,4,167.54,sample=0.3,2026-12-08 20:04:52
+spark,cluster-2w,train-regression-gbt,spark://spark-master:7077,4,173.1,sample=0.3,2026-12-08 20:07:56
+spark,cluster-2w,predict-classification-rf,spark://spark-master:7077,4,127.83,all,2026-12-08 20:10:52
+spark,cluster-2w,predict-classification-rf,spark://spark-master:7077,4,37.02,pirej_jutro,2026-12-08 20:28:44
+spark,cluster-2w,predict-classification-gbt,spark://spark-master:7077,4,99.63,pirej_jutro,2026-12-08 20:30:28
+spark,cluster-2w,predict-classification-rf,spark://spark-master:7077,4,45.52,marine,2026-12-08 20:31:37
+spark,cluster-2w,predict-classification-gbt,spark://spark-master:7077,4,145.81,marine,2026-12-08 20:34:24
+spark,cluster-2w,predict-classification-rf,spark://spark-master:7077,4,33.01,elefsina_noc,2026-12-08 20:35:21
+spark,cluster-2w,predict-classification-gbt,spark://spark-master:7077,4,125.16,elefsina_noc,2026-12-08 20:37:30
+spark,cluster-2w,predict-regression-rf,spark://spark-master:7077,4,93.83,all,2026-12-08 20:39:37
+spark,cluster-2w,predict-regression-gbt,spark://spark-master:7077,4,31.28,all,2026-12-08 20:40:11
+spark,cluster-2w,predict-regression-rf,spark://spark-master:7077,4,38.35,vikend_u_pokretu,2026-12-08 20:41:11
+spark,cluster-2w,predict-regression-gbt,spark://spark-master:7077,4,14.41,vikend_u_pokretu,2026-12-08 20:41:26

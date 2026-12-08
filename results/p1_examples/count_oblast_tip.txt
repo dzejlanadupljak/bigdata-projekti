@@ -1,0 +1,46 @@
+ Container bigdata-spark-worker-2-1 Running 
+ Container bigdata-spark-worker-1-1 Running 
+ Container bigdata-spark-master-1 Running 
+ Container datanode Running 
+ Container namenode Running 
+ Container bigdata-client-run-65b2073c0cba Creating 
+ Container bigdata-client-run-65b2073c0cba Created 
+
+>>> Ukupno zapisa: 475,982; broj razlicitih brodova po ['area', 'vessel_type']:
++----------------------------------------------------------+----------------+------------+-----------+------------------+
+|area                                                      |vessel_type     |broj_brodova|broj_zapisa|prosecna_brzina_cv|
++----------------------------------------------------------+----------------+------------+-----------+------------------+
+|Piraeus - centralna luka                                  |Pleasure/Sailing|49          |19740      |0.09              |
+|Otvoreno more                                             |Tanker          |47          |26258      |3.73              |
+|Otvoreno more                                             |Pleasure/Sailing|46          |12121      |2.66              |
+|Otvoreno more                                             |Cargo           |45          |16465      |6.86              |
+|Otvoreno more                                             |Passenger       |38          |25994      |8.29              |
+|Flisvos marina (Faliro)                                   |Pleasure/Sailing|34          |33025      |0.12              |
+|Sidriste juzno od Pireja                                  |Cargo           |34          |11966      |3.38              |
+|Elefsina                                                  |Tanker          |29          |12886      |0.53              |
+|Otvoreno more                                             |Unknown         |27          |10038      |8.15              |
+|Perama-Keratsini - brodogradilista i kontejnerski terminal|Cargo           |24          |9773       |1.16              |
+|Otvoreno more                                             |Tug/Towing      |23          |13212      |2.3               |
+|Piraeus - centralna luka                                  |Passenger       |20          |38847      |0.56              |
+|Sidriste juzno od Pireja                                  |Tanker          |20          |13401      |2.12              |
+|Sidriste juzno od Pireja                                  |Passenger       |20          |4731       |15.34             |
+|Perama-Keratsini - brodogradilista i kontejnerski terminal|Tanker          |18          |17607      |0.75              |
+|Perama-Keratsini - brodogradilista i kontejnerski terminal|Tug/Towing      |17          |30713      |1.09              |
+|Perama - Salamina trajekt                                 |Tanker          |17          |5780       |1.4               |
+|Perama - Salamina trajekt                                 |Passenger       |16          |14563      |1.77              |
+|Elefsina                                                  |Tug/Towing      |15          |5924       |0.91              |
+|Otvoreno more                                             |Other           |15          |5560       |6.2               |
+|Perama-Keratsini - brodogradilista i kontejnerski terminal|Unknown         |14          |14105      |0.5               |
+|Perama - Salamina trajekt                                 |Tug/Towing      |14          |8592       |1.56              |
+|Sidriste juzno od Pireja                                  |Unknown         |14          |6521       |5.24              |
+|Sidriste juzno od Pireja                                  |Tug/Towing      |12          |2331       |3.69              |
+|Alimos marina                                             |Pleasure/Sailing|10          |1038       |0.34              |
+|Piraeus - centralna luka                                  |High-speed craft|9           |11781      |2.63              |
+|Otvoreno more                                             |High-speed craft|9           |7405       |29.8              |
+|Sidriste juzno od Pireja                                  |High-speed craft|9           |5556       |32.34             |
+|Elefsina                                                  |Cargo           |9           |4452       |0.29              |
+|Perama - Salamina trajekt                                 |Cargo           |9           |647        |5.0               |
++----------------------------------------------------------+----------------+------------+-----------+------------------+
+only showing top 30 rows
+
+>>> Vreme izvrsavanja: 22.29s  (master=spark://spark-master:7077, defaultParallelism=4)

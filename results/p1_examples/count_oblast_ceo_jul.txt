@@ -1,0 +1,16 @@
+>>> Ukupno zapisa: 7,958,426; broj razlicitih brodova po ['area']:
++----------------------------------------------------------+------------+-----------+------------------+
+|area                                                      |broj_brodova|broj_zapisa|prosecna_brzina_cv|
++----------------------------------------------------------+------------+-----------+------------------+
+|Otvoreno more                                             |1238        |2228336    |6.97              |
+|Sidriste juzno od Pireja                                  |699         |736836     |9.03              |
+|Perama-Keratsini - brodogradilista i kontejnerski terminal|423         |1448306    |0.89              |
+|Piraeus - centralna luka                                  |331         |1725353    |0.75              |
+|Perama - Salamina trajekt                                 |249         |613143     |1.51              |
+|Elefsina                                                  |182         |271030     |0.6               |
+|Flisvos marina (Faliro)                                   |156         |865355     |0.12              |
+|Alimos marina                                             |71          |69175      |0.12              |
+|Aegina                                                    |13          |854        |17.0              |
+|Glyfada - marina                                          |3           |38         |0.96              |
++----------------------------------------------------------+------------+-----------+------------------+
+>>> Vreme izvrsavanja: 192.29s  (master=spark://spark-master:7077, defaultParallelism=4)

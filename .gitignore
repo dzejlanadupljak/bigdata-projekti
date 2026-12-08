@@ -1,0 +1,21 @@
+data/*
+!data/.gitkeep
+results/*
+!results/.gitkeep
+p2/sumo/osm/
+p2/sumo/output/
+p2/sumo/*.xml
+p2/sumo/*.sumocfg
+__pycache__/
+*.pyc
+checkpoints/
+.ivy2/
+
+# rezultati koji idu u repo (mali fajlovi); veliki CSV-ovi i predikcije ostaju lokalno
+!results/p1_*
+!results/p1_examples/
+!results/p3_metrics.json
+!results/p3_timings.csv
+!results/p3/
+results/p3/predictions_*
+prezentacije/originali/

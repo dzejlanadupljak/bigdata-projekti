@@ -1,0 +1,147 @@
+# Jedan klaster za sva tri projekta. Pokreces samo servise koji ti trebaju, npr:
+#   P1/P3:  docker compose up -d namenode datanode spark-master spark-worker-1 spark-worker-2
+#   P2:     docker compose up -d kafka spark-master spark-worker-1 spark-worker-2 jobmanager taskmanager
+# Aplikacije se pokrecu iz posebnog kontejnera "client" (isti network):
+#   docker compose run --rm client bash
+name: bigdata
+
+x-spark: &spark
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: bigdata-spark:3.5.3
+  user: "0"
+  volumes:
+    - ../:/workspace
+  networks: [bigdata]
+
+x-worker-env: &worker-env
+  SPARK_WORKER_CORES: ${SPARK_WORKER_CORES:-2}
+  SPARK_WORKER_MEMORY: ${SPARK_WORKER_MEMORY:-3g}
+
+x-flink-props: &flink-props |
+  jobmanager.rpc.address: jobmanager
+  taskmanager.numberOfTaskSlots: 2
+  python.executable: python3
+  python.client.executable: python3
+  parallelism.default: 2
+  taskmanager.memory.process.size: 2048m
+  jobmanager.memory.process.size: 1600m
+
+services:
+  # ---------------- HDFS ----------------
+  namenode:
+    container_name: namenode          # fiksno ime -> radi 'docker exec namenode ...' iz skripti
+    image: apache/hadoop:3.3.6
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports: ["9870:9870", "8020:8020"]
+    env_file: ./hadoop.env
+    environment:
+      ENSURE_NAMENODE_DIR: "/tmp/hadoop-hadoop/dfs/name"
+    volumes:
+      - ../data:/data
+    networks: [bigdata]
+
+  datanode:
+    container_name: datanode          # fiksno ime -> radi 'docker exec datanode ...' iz skripti
+    image: apache/hadoop:3.3.6
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    env_file: ./hadoop.env
+    depends_on: [namenode]
+    networks: [bigdata]
+
+  # ---------------- Spark standalone ----------------
+  spark-master:
+    <<: *spark
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master",
+              "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    ports: ["8080:8080", "7077:7077"]
+
+  spark-worker-1:
+    <<: *spark
+    hostname: spark-worker-1
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+    environment: *worker-env
+    depends_on: [spark-master]
+
+  spark-worker-2:
+    <<: *spark
+    hostname: spark-worker-2
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+    environment: *worker-env
+    depends_on: [spark-master]
+
+  spark-worker-3:            # opciono, za merenje skaliranja (profil "scale")
+    <<: *spark
+    hostname: spark-worker-3
+    profiles: ["scale"]
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+    environment: *worker-env
+    depends_on: [spark-master]
+
+  # Klijentski kontejner - odavde se pokrecu sve aplikacije (spark-submit, python skripte)
+  client:
+    <<: *spark
+    profiles: ["client"]
+    working_dir: /workspace
+    command: ["bash"]
+    stdin_open: true
+    tty: true
+    ports: ["4040:4040"]
+
+  # ---------------- Kafka (KRaft, bez Zookeeper-a) ----------------
+  kafka:
+    container_name: kafka          # fiksno ime -> radi 'docker exec kafka ...' iz skripti
+    image: apache/kafka:3.8.0
+    hostname: kafka
+    ports: ["9094:9094"]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 4
+    networks: [bigdata]
+
+  # ---------------- Flink ----------------
+  jobmanager:
+    container_name: jobmanager          # fiksno ime -> radi 'docker exec jobmanager ...' iz skripti
+    build:
+      context: .
+      dockerfile: Dockerfile.flink
+    image: bigdata-pyflink:1.18.1
+    hostname: jobmanager
+    command: jobmanager
+    ports: ["8081:8081"]
+    environment:
+      FLINK_PROPERTIES: *flink-props
+    volumes:
+      - ../:/workspace
+    networks: [bigdata]
+
+  taskmanager:
+    image: bigdata-pyflink:1.18.1
+    command: taskmanager
+    depends_on: [jobmanager]
+    deploy:
+      replicas: ${FLINK_TASKMANAGERS:-2}
+    environment:
+      FLINK_PROPERTIES: *flink-props
+    volumes:
+      - ../:/workspace
+    networks: [bigdata]
+
+networks:
+  bigdata:
+    name: bigdata

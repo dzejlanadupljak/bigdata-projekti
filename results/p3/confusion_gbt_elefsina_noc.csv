@@ -1,0 +1,5 @@
+vessel_type,Cargo,Passenger,Service/Military,Tanker,Tug/Towing
+Cargo,2420,0,0,116,1
+Passenger,0,0,0,396,0
+Tanker,16,4,2,5795,203
+Tug/Towing,105,1,0,721,5658

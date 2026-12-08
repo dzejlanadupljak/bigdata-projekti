@@ -1,0 +1,36 @@
+ Container bigdata-spark-worker-1-1 Running 
+ Container bigdata-spark-master-1 Running 
+ Container datanode Running 
+ Container namenode Running 
+ Container bigdata-spark-worker-2-1 Running 
+ Container bigdata-client-run-14042eecd098 Creating 
+ Container bigdata-client-run-14042eecd098 Created 
+
+>>> Broj AIS zapisa koji zadovoljavaju filtere: 21,078
+>>> Prvih 20 sortirano po speed (opadajuce):
++-------------------+----------------------------------------------------------------+-----------+-------+------------------------+------------------+------------------+-----+---------+------+-------+
+|timestamp          |vessel_id                                                       |vessel_type|country|area                    |lat               |lon               |speed|speed_kmh|course|heading|
++-------------------+----------------------------------------------------------------+-----------+-------+------------------------+------------------+------------------+-----+---------+------+-------+
+|2018-07-02 08:37:57|490201f75b5ddc3766b08b79c84ff3ff6f3737c31a890615ec8b11ed750b7b79|Passenger  |Greece |Piraeus - centralna luka|37.938095000000004|23.622681666666693|14.0 |25.928   |247.2 |NULL   |
+|2018-07-02 08:37:57|490201f75b5ddc3766b08b79c84ff3ff6f3737c31a890615ec8b11ed750b7b79|Passenger  |Greece |Piraeus - centralna luka|37.938095000000004|23.622681666666693|14.0 |25.928   |247.2 |NULL   |
+|2018-07-01 07:06:12|11e59aaa59860630711db1173860c9b322292d9da5a3311c469093a8d754c058|Passenger  |Greece |Piraeus - centralna luka|37.937979999999996|23.622123333333306|13.9 |25.743   |246.6 |NULL   |
+|2018-07-01 07:06:12|11e59aaa59860630711db1173860c9b322292d9da5a3311c469093a8d754c058|Passenger  |Greece |Piraeus - centralna luka|37.937979999999996|23.622123333333306|13.9 |25.743   |246.6 |NULL   |
+|2018-07-03 07:06:05|11e59aaa59860630711db1173860c9b322292d9da5a3311c469093a8d754c058|Passenger  |Greece |Piraeus - centralna luka|37.93796500000001 |23.622225         |13.6 |25.187   |243.6 |NULL   |
+|2018-07-01 07:06:02|11e59aaa59860630711db1173860c9b322292d9da5a3311c469093a8d754c058|Passenger  |Greece |Piraeus - centralna luka|37.9382083333333  |23.622793333333306|13.6 |25.187   |247.0 |NULL   |
+|2018-07-01 07:06:02|11e59aaa59860630711db1173860c9b322292d9da5a3311c469093a8d754c058|Passenger  |Greece |Piraeus - centralna luka|37.9382083333333  |23.622793333333306|13.6 |25.187   |247.0 |NULL   |
+|2018-07-02 08:37:48|490201f75b5ddc3766b08b79c84ff3ff6f3737c31a890615ec8b11ed750b7b79|Passenger  |Greece |Piraeus - centralna luka|37.9383433333333  |23.62343          |13.5 |25.002   |247.3 |NULL   |
+|2018-07-02 08:37:48|490201f75b5ddc3766b08b79c84ff3ff6f3737c31a890615ec8b11ed750b7b79|Passenger  |Greece |Piraeus - centralna luka|37.9383433333333  |23.62343          |13.5 |25.002   |247.3 |NULL   |
+|2018-07-03 07:05:55|11e59aaa59860630711db1173860c9b322292d9da5a3311c469093a8d754c058|Passenger  |Greece |Piraeus - centralna luka|37.9382033333333  |23.6228766666667  |13.5 |25.002   |246.4 |NULL   |
+|2018-07-02 08:37:37|490201f75b5ddc3766b08b79c84ff3ff6f3737c31a890615ec8b11ed750b7b79|Passenger  |Greece |Piraeus - centralna luka|37.9385816666667  |23.6241533333333  |13.2 |24.446   |247.6 |NULL   |
+|2018-07-02 08:37:37|490201f75b5ddc3766b08b79c84ff3ff6f3737c31a890615ec8b11ed750b7b79|Passenger  |Greece |Piraeus - centralna luka|37.9385816666667  |23.6241533333333  |13.2 |24.446   |247.6 |NULL   |
+|2018-07-01 07:05:50|11e59aaa59860630711db1173860c9b322292d9da5a3311c469093a8d754c058|Passenger  |Greece |Piraeus - centralna luka|37.9384966666667  |23.623665         |13.1 |24.261   |248.1 |NULL   |
+|2018-07-03 07:05:45|11e59aaa59860630711db1173860c9b322292d9da5a3311c469093a8d754c058|Passenger  |Greece |Piraeus - centralna luka|37.938461666666704|23.623675         |13.1 |24.261   |248.6 |NULL   |
+|2018-07-01 07:05:50|11e59aaa59860630711db1173860c9b322292d9da5a3311c469093a8d754c058|Passenger  |Greece |Piraeus - centralna luka|37.9384966666667  |23.623665         |13.1 |24.261   |248.1 |NULL   |
+|2018-07-03 07:05:34|11e59aaa59860630711db1173860c9b322292d9da5a3311c469093a8d754c058|Passenger  |Greece |Piraeus - centralna luka|37.9386783333333  |23.624386666666695|12.7 |23.52    |249.3 |NULL   |
+|2018-07-01 07:05:42|11e59aaa59860630711db1173860c9b322292d9da5a3311c469093a8d754c058|Passenger  |Greece |Piraeus - centralna luka|37.9386966666667  |23.6243           |12.7 |23.52    |248.4 |NULL   |
+|2018-07-01 07:05:42|11e59aaa59860630711db1173860c9b322292d9da5a3311c469093a8d754c058|Passenger  |Greece |Piraeus - centralna luka|37.9386966666667  |23.6243           |12.7 |23.52    |248.4 |NULL   |
+|2018-07-01 09:25:26|490201f75b5ddc3766b08b79c84ff3ff6f3737c31a890615ec8b11ed750b7b79|Passenger  |Greece |Piraeus - centralna luka|37.937833333333295|23.622            |12.5 |23.15    |244.0 |NULL   |
+|2018-07-04 07:52:45|adadd2b5a4faab1036505fdb4df766f24ec6cfbbc535fad2c986397bb81769f7|Passenger  |Greece |Piraeus - centralna luka|37.9378033333333  |23.6227333333333  |12.5 |23.15    |250.9 |NULL   |
++-------------------+----------------------------------------------------------------+-----------+-------+------------------------+------------------+------------------+-----+---------+------+-------+
+
+>>> Vreme izvrsavanja: 23.87s  (master=spark://spark-master:7077, defaultParallelism=4)

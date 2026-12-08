@@ -1,0 +1,122 @@
+{
+  "classification_rf_pirej_jutro": {
+    "accuracy": 0.9119,
+    "n": 64689,
+    "baseline_majority_accuracy": 0.5138,
+    "vessel_level_accuracy": 0.89,
+    "seconds": 37.02,
+    "filters": {
+      "hours": "6-10",
+      "area": "Piraeus - centralna luka"
+    }
+  },
+  "classification_gbt_pirej_jutro": {
+    "accuracy": 0.9228,
+    "n": 64689,
+    "baseline_majority_accuracy": 0.5138,
+    "vessel_level_accuracy": 0.89,
+    "seconds": 99.63,
+    "filters": {
+      "hours": "6-10",
+      "area": "Piraeus - centralna luka"
+    }
+  },
+  "classification_rf_marine": {
+    "accuracy": 0.9999,
+    "n": 153025,
+    "baseline_majority_accuracy": 0.0137,
+    "vessel_level_accuracy": 0.9897,
+    "seconds": 45.52,
+    "filters": {
+      "area": "Flisvos marina (Faliro),Alimos marina,Glyfada - marina"
+    }
+  },
+  "classification_gbt_marine": {
+    "accuracy": 0.9996,
+    "n": 153025,
+    "baseline_majority_accuracy": 0.0137,
+    "vessel_level_accuracy": 0.9897,
+    "seconds": 145.81,
+    "filters": {
+      "area": "Flisvos marina (Faliro),Alimos marina,Glyfada - marina"
+    }
+  },
+  "classification_rf_elefsina_noc": {
+    "accuracy": 0.8943,
+    "n": 15438,
+    "baseline_majority_accuracy": 0.0257,
+    "vessel_level_accuracy": 0.7581,
+    "seconds": 33.01,
+    "filters": {
+      "hours": "0-6",
+      "bbox": "23.50,38.00,23.60,38.05"
+    }
+  },
+  "classification_gbt_elefsina_noc": {
+    "accuracy": 0.8986,
+    "n": 15438,
+    "baseline_majority_accuracy": 0.0257,
+    "vessel_level_accuracy": 0.7419,
+    "seconds": 125.16,
+    "filters": {
+      "hours": "0-6",
+      "bbox": "23.50,38.00,23.60,38.05"
+    }
+  },
+  "regression_rf_all": {
+    "rmse": 0.2761,
+    "mae": 0.0548,
+    "r2": 0.9987,
+    "n": 1413561,
+    "baseline_rmse": 0.316,
+    "baseline_mae": 0.0578,
+    "seconds": 93.83,
+    "filters": {}
+  },
+  "regression_gbt_all": {
+    "rmse": 0.2863,
+    "mae": 0.0568,
+    "r2": 0.9986,
+    "n": 1413561,
+    "baseline_rmse": 0.316,
+    "baseline_mae": 0.0578,
+    "seconds": 31.28,
+    "filters": {}
+  },
+  "regression_rf_vikend_u_pokretu": {
+    "rmse": 0.4554,
+    "mae": 0.1274,
+    "r2": 0.9977,
+    "n": 224097,
+    "baseline_rmse": 0.527,
+    "baseline_mae": 0.1475,
+    "seconds": 38.35,
+    "filters": {
+      "start": "2018-07-28",
+      "end": "2018-07-30",
+      "moving": "Y"
+    }
+  },
+  "regression_gbt_vikend_u_pokretu": {
+    "rmse": 0.4714,
+    "mae": 0.1343,
+    "r2": 0.9975,
+    "n": 224097,
+    "baseline_rmse": 0.527,
+    "baseline_mae": 0.1475,
+    "seconds": 14.41,
+    "filters": {
+      "start": "2018-07-28",
+      "end": "2018-07-30",
+      "moving": "Y"
+    }
+  },
+  "classification_rf_all": {
+    "accuracy": 0.8192,
+    "n": 1420660,
+    "baseline_majority_accuracy": 0.2831,
+    "vessel_level_accuracy": 0.7555,
+    "seconds": 127.83,
+    "filters": {}
+  }
+}

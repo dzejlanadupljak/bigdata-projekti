@@ -1,0 +1,11 @@
+area,n,mae,rmse
+Otvoreno more,400886,0.07,0.3037
+Piraeus - centralna luka,318857,0.0499,0.2948
+Perama-Keratsini - brodogradilista i kontejnerski terminal,231064,0.062,0.3641
+Sidriste juzno od Pireja,153526,0.0596,0.238
+Flisvos marina (Faliro),146532,0.0172,0.1078
+Perama - Salamina trajekt,128357,0.0564,0.1912
+Elefsina,30166,0.0812,0.3602
+Alimos marina,4061,0.1274,0.4695
+Aegina,111,0.8897,2.4874
+Glyfada - marina,1,0.333,0.333

@@ -1,0 +1,319 @@
+{
+  "classification_rf": {
+    "task": "classification",
+    "algo": "rf",
+    "test_metrics": {
+      "accuracy": 0.6045,
+      "f1": 0.5653,
+      "weightedPrecision": 0.7469,
+      "weightedRecall": 0.6045
+    },
+    "baseline_test_metrics": {
+      "majority_class": "Passenger",
+      "accuracy": 0.2052
+    },
+    "validation_metric": "f1",
+    "validation_scores_grid": [
+      {
+        "params": {
+          "numTrees": 30,
+          "maxDepth": 6
+        },
+        "score": 0.7121
+      },
+      {
+        "params": {
+          "numTrees": 30,
+          "maxDepth": 10
+        },
+        "score": 0.7413
+      },
+      {
+        "params": {
+          "numTrees": 60,
+          "maxDepth": 6
+        },
+        "score": 0.6896
+      },
+      {
+        "params": {
+          "numTrees": 60,
+          "maxDepth": 10
+        },
+        "score": 0.7495
+      }
+    ],
+    "best_params": {
+      "numTrees": 60,
+      "maxDepth": 10
+    },
+    "split": {
+      "train": 1136259,
+      "val": 243919,
+      "test": 157407,
+      "vessels": {
+        "train": 725,
+        "val": 144,
+        "test": 126
+      }
+    },
+    "train_seconds": 179.2,
+    "eval_seconds": 12.5,
+    "feature_importances": {
+      "lon": 0.3151,
+      "lat": 0.2052,
+      "area_idx": 0.1721,
+      "speed_max_10": 0.0594,
+      "speed": 0.0403,
+      "heading_known": 0.039,
+      "speed_mean_5": 0.0353,
+      "course": 0.0314,
+      "dt_prev_s": 0.0293,
+      "dist_prev_m": 0.0292,
+      "course_change_mean_10": 0.0191,
+      "speed_std_10": 0.0092,
+      "course_change": 0.0086,
+      "hour": 0.0041,
+      "day_of_week": 0.0022,
+      "is_weekend": 0.0002,
+      "accel": 0.0002
+    },
+    "model_path": "hdfs://namenode:8020/models/ais/classification/rf",
+    "classes": [
+      "Passenger",
+      "Tanker",
+      "Pleasure/Sailing",
+      "Tug/Towing",
+      "Cargo",
+      "High-speed craft",
+      "Service/Military",
+      "Fishing"
+    ]
+  },
+  "classification_gbt": {
+    "task": "classification",
+    "algo": "gbt",
+    "test_metrics": {
+      "accuracy": 0.6292,
+      "f1": 0.5939,
+      "weightedPrecision": 0.7521,
+      "weightedRecall": 0.6292
+    },
+    "baseline_test_metrics": {
+      "majority_class": "Passenger",
+      "accuracy": 0.2052
+    },
+    "validation_metric": "f1",
+    "validation_scores_grid": [
+      {
+        "params": {
+          "maxDepth": 6
+        },
+        "score": 0.7956
+      },
+      {
+        "params": {
+          "maxDepth": 10
+        },
+        "score": 0.7889
+      }
+    ],
+    "best_params": {
+      "maxDepth": 6
+    },
+    "split": {
+      "train": 1136259,
+      "val": 243919,
+      "test": 157407,
+      "vessels": {
+        "train": 725,
+        "val": 144,
+        "test": 126
+      }
+    },
+    "train_seconds": 2392.2,
+    "eval_seconds": 24.0,
+    "feature_importances": {
+      "lon": 0.2848,
+      "lat": 0.277,
+      "speed_max_10": 0.0776,
+      "course": 0.0572,
+      "area_idx": 0.0562,
+      "course_change_mean_10": 0.0505,
+      "heading_known": 0.0429,
+      "dt_prev_s": 0.0312,
+      "hour": 0.03,
+      "dist_prev_m": 0.0237,
+      "speed_mean_5": 0.0229,
+      "speed_std_10": 0.016,
+      "speed": 0.0119,
+      "day_of_week": 0.0112,
+      "course_change": 0.0059,
+      "accel": 0.001,
+      "is_weekend": 0.0001
+    },
+    "model_path": "hdfs://namenode:8020/models/ais/classification/gbt",
+    "classes": [
+      "Passenger",
+      "Tanker",
+      "Pleasure/Sailing",
+      "Tug/Towing",
+      "Cargo",
+      "High-speed craft",
+      "Service/Military",
+      "Fishing"
+    ]
+  },
+  "regression_rf": {
+    "task": "regression",
+    "algo": "rf",
+    "test_metrics": {
+      "rmse": 0.1806,
+      "mae": 0.0447,
+      "r2": 0.9993
+    },
+    "baseline_test_metrics": {
+      "rmse": 0.1981,
+      "mae": 0.045,
+      "r2": 0.9991
+    },
+    "validation_metric": "rmse",
+    "validation_scores_grid": [
+      {
+        "params": {
+          "numTrees": 30,
+          "maxDepth": 6
+        },
+        "score": 0.286
+      },
+      {
+        "params": {
+          "numTrees": 30,
+          "maxDepth": 10
+        },
+        "score": 0.2762
+      },
+      {
+        "params": {
+          "numTrees": 60,
+          "maxDepth": 6
+        },
+        "score": 0.2858
+      },
+      {
+        "params": {
+          "numTrees": 60,
+          "maxDepth": 10
+        },
+        "score": 0.2762
+      }
+    ],
+    "best_params": {
+      "numTrees": 60,
+      "maxDepth": 10
+    },
+    "split": {
+      "train": 1131100,
+      "val": 242726,
+      "test": 156417,
+      "vessels": {
+        "train": 717,
+        "val": 143,
+        "test": 127
+      }
+    },
+    "train_seconds": 167.5,
+    "eval_seconds": 8.3,
+    "feature_importances": {
+      "accel": 0.1182,
+      "speed": 0.1049,
+      "lat": 0.0772,
+      "speed_mean_5": 0.0743,
+      "dist_prev_m": 0.0664,
+      "course": 0.0647,
+      "course_change": 0.0629,
+      "course_change_mean_10": 0.0601,
+      "dt_prev_s": 0.0589,
+      "area_idx": 0.0582,
+      "vessel_type_idx": 0.0574,
+      "speed_max_10": 0.0527,
+      "lon": 0.0434,
+      "speed_std_10": 0.0385,
+      "hour": 0.0305,
+      "day_of_week": 0.0197,
+      "heading_known": 0.0081,
+      "is_weekend": 0.0041
+    },
+    "model_path": "hdfs://namenode:8020/models/ais/regression/rf",
+    "classes": null
+  },
+  "regression_gbt": {
+    "task": "regression",
+    "algo": "gbt",
+    "test_metrics": {
+      "rmse": 0.1844,
+      "mae": 0.0468,
+      "r2": 0.9992
+    },
+    "baseline_test_metrics": {
+      "rmse": 0.1981,
+      "mae": 0.045,
+      "r2": 0.9991
+    },
+    "validation_metric": "rmse",
+    "validation_scores_grid": [
+      {
+        "params": {
+          "maxIter": 30,
+          "maxDepth": 6
+        },
+        "score": 0.2822
+      },
+      {
+        "params": {
+          "maxIter": 30,
+          "maxDepth": 10
+        },
+        "score": 0.2991
+      }
+    ],
+    "best_params": {
+      "maxIter": 30,
+      "maxDepth": 6
+    },
+    "split": {
+      "train": 1131100,
+      "val": 242726,
+      "test": 156417,
+      "vessels": {
+        "train": 717,
+        "val": 143,
+        "test": 127
+      }
+    },
+    "train_seconds": 173.1,
+    "eval_seconds": 5.9,
+    "feature_importances": {
+      "speed": 0.1314,
+      "lat": 0.1035,
+      "course": 0.0881,
+      "speed_mean_5": 0.0859,
+      "course_change": 0.0691,
+      "dt_prev_s": 0.0635,
+      "area_idx": 0.0613,
+      "vessel_type_idx": 0.0585,
+      "accel": 0.0559,
+      "dist_prev_m": 0.0519,
+      "lon": 0.0516,
+      "course_change_mean_10": 0.0438,
+      "speed_std_10": 0.0418,
+      "hour": 0.0372,
+      "speed_max_10": 0.0345,
+      "day_of_week": 0.0172,
+      "heading_known": 0.0049,
+      "is_weekend": 0.0
+    },
+    "model_path": "hdfs://namenode:8020/models/ais/regression/gbt",
+    "classes": null
+  }
+}

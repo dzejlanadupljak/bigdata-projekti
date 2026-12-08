@@ -1,0 +1,46 @@
+app,label,cmd,master,parallelism,seconds,args,ts
+python,python,filter,pandas,1,47.75,--input data/ais/piraeus_ais.csv --run-label python filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 16:47:49
+python,python,count,pandas,1,54.17,--input data/ais/piraeus_ais.csv --run-label python count --group-by area;vessel_type,2026-12-08 16:48:44
+python,python,stats,pandas,1,50.86,--input data/ais/piraeus_ais.csv --run-label python stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 16:49:36
+spark,spark-local-1,filter,local[1],1,26.64,--input hdfs://namenode:8020/ais/raw filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 16:50:07
+spark,spark-local-1,count,local[1],1,95.17,--input hdfs://namenode:8020/ais/raw count --group-by area;vessel_type,2026-12-08 16:51:47
+spark,spark-local-1,stats,local[1],1,32.22,--input hdfs://namenode:8020/ais/raw stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 16:52:24
+spark,spark-local-all,filter,local[*],12,11.98,--input hdfs://namenode:8020/ais/raw filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 16:52:40
+spark,spark-local-all,count,local[*],12,25.94,--input hdfs://namenode:8020/ais/raw count --group-by area;vessel_type,2026-12-08 16:53:10
+spark,spark-local-all,stats,local[*],12,12.3,--input hdfs://namenode:8020/ais/raw stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 16:53:27
+spark,cluster-1w,filter,spark://spark-master:7077,2,19.27,--input hdfs://namenode:8020/ais/raw filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 16:53:57
+spark,cluster-1w,count,spark://spark-master:7077,2,52.58,--input hdfs://namenode:8020/ais/raw count --group-by area;vessel_type,2026-12-08 16:54:54
+spark,cluster-1w,stats,spark://spark-master:7077,2,23.46,--input hdfs://namenode:8020/ais/raw stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 16:55:22
+spark,cluster-2w,filter,spark://spark-master:7077,4,17.59,--input hdfs://namenode:8020/ais/raw filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 16:55:54
+spark,cluster-2w,count,spark://spark-master:7077,4,40.41,--input hdfs://namenode:8020/ais/raw count --group-by area;vessel_type,2026-12-08 16:56:39
+spark,cluster-2w,stats,spark://spark-master:7077,4,21.07,--input hdfs://namenode:8020/ais/raw stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 16:57:05
+python,python,filter,pandas,1,48.44,--input data/ais/piraeus_ais.csv --run-label python filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 16:57:55
+python,python,count,pandas,1,55.3,--input data/ais/piraeus_ais.csv --run-label python count --group-by area;vessel_type,2026-12-08 16:58:52
+python,python,stats,pandas,1,54.77,--input data/ais/piraeus_ais.csv --run-label python stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 16:59:48
+spark,spark-local-1,filter,local[1],1,26.2,--input hdfs://namenode:8020/ais/raw filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 17:00:18
+spark,spark-local-1,count,local[1],1,89.29,--input hdfs://namenode:8020/ais/raw count --group-by area;vessel_type,2026-12-08 17:01:52
+spark,spark-local-1,stats,local[1],1,31.54,--input hdfs://namenode:8020/ais/raw stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 17:02:27
+spark,spark-local-all,filter,local[*],12,11.96,--input hdfs://namenode:8020/ais/raw filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 17:02:44
+spark,spark-local-all,count,local[*],12,26.43,--input hdfs://namenode:8020/ais/raw count --group-by area;vessel_type,2026-12-08 17:03:15
+spark,spark-local-all,stats,local[*],12,12.98,--input hdfs://namenode:8020/ais/raw stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 17:03:32
+spark,cluster-1w,filter,spark://spark-master:7077,2,20.44,--input hdfs://namenode:8020/ais/raw filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 17:04:03
+spark,cluster-1w,count,spark://spark-master:7077,2,64.97,--input hdfs://namenode:8020/ais/raw count --group-by area;vessel_type,2026-12-08 17:05:14
+spark,cluster-1w,stats,spark://spark-master:7077,2,23.06,--input hdfs://namenode:8020/ais/raw stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 17:05:42
+spark,cluster-2w,filter,spark://spark-master:7077,4,18.58,--input hdfs://namenode:8020/ais/raw filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 17:06:15
+spark,cluster-2w,count,spark://spark-master:7077,4,40.68,--input hdfs://namenode:8020/ais/raw count --group-by area;vessel_type,2026-12-08 17:07:00
+spark,cluster-2w,stats,spark://spark-master:7077,4,20.12,--input hdfs://namenode:8020/ais/raw stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 17:07:25
+python,python,filter,pandas,1,48.75,--input data/ais/piraeus_ais.csv --run-label python filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 17:08:16
+python,python,count,pandas,1,54.77,--input data/ais/piraeus_ais.csv --run-label python count --group-by area;vessel_type,2026-12-08 17:09:12
+python,python,stats,pandas,1,50.67,--input data/ais/piraeus_ais.csv --run-label python stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 17:10:04
+spark,spark-local-1,filter,local[1],1,24.76,--input hdfs://namenode:8020/ais/raw filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 17:10:33
+spark,spark-local-1,count,local[1],1,91.15,--input hdfs://namenode:8020/ais/raw count --group-by area;vessel_type,2026-12-08 17:12:08
+spark,spark-local-1,stats,local[1],1,31.88,--input hdfs://namenode:8020/ais/raw stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 17:12:44
+spark,spark-local-all,filter,local[*],12,11.8,--input hdfs://namenode:8020/ais/raw filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 17:13:00
+spark,spark-local-all,count,local[*],12,25.76,--input hdfs://namenode:8020/ais/raw count --group-by area;vessel_type,2026-12-08 17:13:30
+spark,spark-local-all,stats,local[*],12,12.54,--input hdfs://namenode:8020/ais/raw stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 17:13:47
+spark,cluster-1w,filter,spark://spark-master:7077,2,19.55,--input hdfs://namenode:8020/ais/raw filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 17:14:17
+spark,cluster-1w,count,spark://spark-master:7077,2,52.56,--input hdfs://namenode:8020/ais/raw count --group-by area;vessel_type,2026-12-08 17:15:14
+spark,cluster-1w,stats,spark://spark-master:7077,2,22.65,--input hdfs://namenode:8020/ais/raw stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 17:15:41
+spark,cluster-2w,filter,spark://spark-master:7077,4,17.89,--input hdfs://namenode:8020/ais/raw filter --start 2018-07-02 --end 2018-07-09 --hours 7-9 --vessel-type Passenger;Cargo --sort-by speed --desc --limit 20,2026-12-08 17:16:14
+spark,cluster-2w,count,spark://spark-master:7077,4,40.16,--input hdfs://namenode:8020/ais/raw count --group-by area;vessel_type,2026-12-08 17:16:58
+spark,cluster-2w,stats,spark://spark-master:7077,4,20.02,--input hdfs://namenode:8020/ais/raw stats --group-by vessel_type;hour --metrics speed;speed_kmh;course --moving Y,2026-12-08 17:17:23

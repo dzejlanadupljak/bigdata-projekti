@@ -1,0 +1,12 @@
+# lokalno (van Docker-a): python -m pip install -r requirements.txt
+pyspark==3.5.3
+pandas
+numpy
+pyarrow
+matplotlib
+seaborn
+plotly
+folium
+branca
+confluent-kafka
+sumolib

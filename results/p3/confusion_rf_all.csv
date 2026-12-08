@@ -1,0 +1,9 @@
+vessel_type,Cargo,Fishing,High-speed craft,Passenger,Pleasure/Sailing,Service/Military,Tanker,Tug/Towing
+Cargo,74905,0,5,5663,111,0,18347,42070
+Fishing,0,360,0,2698,81,7,2807,2946
+High-speed craft,1121,0,85020,33068,40,14,250,820
+Passenger,7412,0,1936,367621,12195,6,5093,7916
+Pleasure/Sailing,2144,0,38,4242,244768,18,3946,1174
+Service/Military,0,0,0,35,0,5717,123,6685
+Tanker,31219,0,5,9267,3,54,216770,30684
+Tug/Towing,3600,0,0,6219,0,104,12652,168681
